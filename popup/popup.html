@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SteamTrades Auto Bump</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <nav role="tablist">
+      <button role="tab" id="tab-threads" aria-controls="view-threads" aria-selected="true">My trades</button>
+      <button role="tab" id="tab-log" aria-controls="view-log" aria-selected="false">Log</button>
+    </nav>
+    <button id="refresh" class="icon" title="Refresh trades" aria-label="Refresh trades">↻</button>
+  </header>
+
+  <p id="notice" role="status"></p>
+
+  <main id="view-threads" role="tabpanel" aria-labelledby="tab-threads">
+    <section id="active" hidden>
+      <h2 id="active-title"></h2>
+      <ul id="active-threads"></ul>
+      <footer>
+        <button id="remove-all" class="danger">Remove all auto bumps</button>
+      </footer>
+    </section>
+    <section id="other" hidden>
+      <h2 id="other-title"></h2>
+      <ul id="other-threads"></ul>
+    </section>
+    <p id="no-threads" class="empty" hidden>You have no open trades.</p>
+  </main>
+
+  <main id="view-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <div class="toolbar" id="log-toolbar">
+      <select id="log-filter" aria-label="Filter by trade"></select>
+      <button id="clear-log">Clear all</button>
+    </div>
+    <ul id="log"></ul>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

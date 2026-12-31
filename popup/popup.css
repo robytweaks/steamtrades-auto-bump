@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1b1f27);
+  --raised: light-dark(#f2f4f7, #262c37);
+  --line: light-dark(#dde1e8, #353d4b);
+  --text: light-dark(#1d2430, #e7eaf0);
+  --muted: light-dark(#5d6879, #9ba6b8);
+  --accent: light-dark(#1f64c8, #7fb0ff);
+  --on-accent: light-dark(#ffffff, #10141b);
+  --good: light-dark(#19713f, #6fd398);
+  --bad: light-dark(#b3261e, #ff9a91);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  width: 540px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+button { cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; border-color: var(--line); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.danger { color: var(--bad); }
+.danger:hover:enabled { border-color: var(--bad); }
+.icon { padding: 5px 9px; line-height: 1.2; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+[role=tab] {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 11px 10px;
+  color: var(--muted);
+}
+[role=tab][aria-selected=true] { color: var(--text); border-color: var(--accent); font-weight: 600; }
+
+/* Same maximum height, so the popup does not resize between full tabs. In the log only the list scrolls. */
+#view-threads, #view-log { max-height: 480px; }
+#view-threads, #log { overflow-y: auto; }
+#view-log { display: flex; flex-direction: column; }
+.toolbar { flex: none; }
+h2 {
+  margin: 0;
+  padding: 12px 12px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+
+#notice { margin: 0; padding: 14px 12px; color: var(--muted); }
+#notice:empty { display: none; }
+#notice.error { color: var(--bad); }
+#notice a { color: var(--accent); }
+
+.row { display: flex; align-items: center; gap: 8px; }
+.details { flex: 1; min-width: 0; }
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+a.title:hover { color: var(--accent); text-decoration: underline; }
+.meta { color: var(--muted); font-size: 12px; }
+.active { color: var(--good); border-color: currentColor; }
+
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+form input { width: 60px; }
+.custom, .buttons { display: flex; align-items: center; gap: 8px; }
+.custom { margin: 0 8px; }
+form .error { flex-basis: 100%; margin: 0; color: var(--bad); }
+form .error:empty { display: none; }
+
+footer { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+footer button { width: 100%; }
+
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.toolbar select { flex: 1; min-width: 0; }
+
+/* Dropdown as wide as its select, with long titles on several lines.
+   Chrome before 135 keeps the native dropdown. */
+@supports (appearance: base-select) {
+  #log-filter,
+  #log-filter::picker(select) { appearance: base-select; }
+
+  #log-filter { white-space: normal; overflow-wrap: anywhere; }
+  #log-filter::picker(select) {
+    width: anchor-size(width);
+    margin-top: 4px;
+    padding: 4px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  #log-filter option {
+    padding: 6px 8px;
+    border-radius: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #log-filter option:is(:hover, :focus-visible) { background: var(--raised); }
+}
+
+/* This dropdown cannot extend outside the popup, so leave it some room. */
+#view-log:has(#log-toolbar:not([hidden])) { min-height: 320px; }
+.success { color: var(--good); }
+.error { color: var(--bad); }
+.message { overflow-wrap: anywhere; }
+.empty { margin: 0; color: var(--muted); padding: 24px 12px; text-align: center; border: 0; }

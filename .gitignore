@@ -1,0 +1,14 @@
+# Packed extension and its private key
+*.crx
+*.pem
+*.zip
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Local Claude Code settings
+.claude/
