@@ -2,9 +2,14 @@
 
 A browser extension that bumps your open [SteamTrades](https://www.steamtrades.com) trades on a schedule, in the background. Works in Chrome and Microsoft Edge.
 
-| My trades | Choosing an interval | Log |
-|---|---|---|
-| ![List of trades with auto bump on and off](docs/screenshots/trades.png) | ![Interval menu open under a trade](docs/screenshots/interval.png) | ![Log of the bumps](docs/screenshots/log.png) |
+<p align="center">
+  <img src="docs/screenshots/trades.png" alt="List of trades with auto bump on and off">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/interval.png" width="49%" alt="Interval menu open under a trade">
+  <img src="docs/screenshots/log.png" width="49%" alt="Log of the bumps">
+</p>
 
 ## Features
 
