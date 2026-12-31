@@ -97,7 +97,7 @@ This extension is free. If you find it useful and want to say thanks, donations 
 >
 > - **Steam:** I use your Steam profile name, or the name you write in the trade offer message.
 > - **Bitrefill:** I use the name you enter when you donate.
-> - **Crypto:** [leave a message](TODO_DISCUSSIONS_LINK) with the name to show, the coin, the amount and the date.
+> - **Crypto:** [leave a message](https://github.com/robytweaks/steamtrades-auto-bump/discussions/1) with the name to show, the coin, the amount and the date.
 >
 > Only the name is shown here. Prefer to stay anonymous? Just say so in the message, or ask me later to remove your name.
 
